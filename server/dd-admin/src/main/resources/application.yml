@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    lazy-initialization: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dd_admin}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+
+jwt:
+  secret: ${JWT_SECRET:dd-admin-default-jwt-secret-key-for-dev-only-change-in-prod}
+  expiration: 86400000
+
+admin:
+  default-password: ${ADMIN_DEFAULT_PASSWORD:admin123}
