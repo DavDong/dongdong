@@ -28,5 +28,5 @@ Thumbs.db
 
 # ========== 环境与敏感文件 ==========
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
