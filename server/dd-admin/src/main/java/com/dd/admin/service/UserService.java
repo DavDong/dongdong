@@ -58,6 +58,10 @@ public class UserService {
      * 创建用户
      */
     public UserDto create(UserCreateRequest dto) {
+        // 创建时密码必填，手动校验（因 DTO 与更新接口共用，注解已移除）
+        if (dto.getPassword() == null || dto.getPassword().isBlank()) {
+            throw new BizException(400, "密码不能为空");
+        }
         if (userRepository.existsByUsername(dto.getUsername())) {
             throw new BizException(400, "用户名已存在");
         }
